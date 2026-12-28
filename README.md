@@ -681,26 +681,13 @@ Sistem masih terbatas pada simulasi dan belum menggunakan sensor fisik maupun va
 ---
 
 <div align="center">
-
-  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=700&size=30&duration=3000&pause=1500&color=DB7093&center=true&vCenter=true&width=650&height=65&lines=%E2%99%A1+Thank+You+for+Visiting%21+%E2%99%A1" alt="Thank You for Visiting!">
-
-  <p>
-    🌷 Exploring Medical Robotics through Simulation 🌷
-  </p>
-
-  <p>
-    <b>Smart Prosthetic Socket Monitoring</b>
-  </p>
-
-  <p>
-    Teknik Biomedis | Institut Teknologi Sumatera
-  </p>
-
-  <img src="https://img.shields.io/badge/MADE_WITH_%E2%99%A1_LOVE-DB7093?style=for-the-badge">
-  <img src="https://img.shields.io/badge/PROJECT_%C2%B7_MEDICAL_ROBOTICS-F4A7BB?style=for-the-badge">
-
-  <p>♡ ────────── ୨ৎ ────────── ♡</p>
-
-  <img src="https://capsule-render.vercel.app/api?type=wave&color=0:FFB6D9,50:FF85B3,100:DB7093&height=160&section=footer" width="100%">
-
+<img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=700&size=30&duration=3000&pause=1500&color=DB7093&center=true&vCenter=true&width=650&height=65&lines=%E2%99%A1+Thank+You+for+Visiting%21+%E2%99%A1" alt="Thank You for Visiting!">
+<p>🌷 Exploring Medical Robotics through Simulation 🌷</p>
+<p><b>Smart Prosthetic Socket Monitoring</b></p>
+<p>Teknik Biomedis | Institut Teknologi Sumatera</p>
+<img src="https://img.shields.io/badge/MADE_WITH_%E2%99%A1_LOVE-DB7093?style=for-the-badge">
+<img src="https://img.shields.io/badge/PROJECT_%C2%B7_MEDICAL_ROBOTICS-F4A7BB?style=for-the-badge">
+<p>♡ ────────── ୨ৎ ────────── ♡</p>
 </div>
+
+![Animated Pink Wave](assets/pink_wave.gif)
