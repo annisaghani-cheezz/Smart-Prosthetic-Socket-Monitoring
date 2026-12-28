@@ -25,6 +25,7 @@
 - [Diagram Blok Sistem](#diagram-blok-sistem)
 - [Perangkat yang Digunakan](#perangkat-yang-digunakan)
 - [Instalasi ROS2](#instalasi-ros2)
+- [Mengunduh Project](#mengunduh-project)
 - [Pembuatan Workspace dan Package](#pembuatan-workspace-dan-package)
 - [Pembuatan Node](#pembuatan-node)
 - [Build Package](#build-package)
@@ -43,7 +44,7 @@
 | Nama | NIM |
 |---|---|
 | Annisa Ghani Kamila | 123430097 |
-| Syakila Nursyifa | Isi NIM |
+| Syakila Nursyifa | 123430090 |
 | Rosa Verettina Pasaribu | Isi NIM |
 
 **Program Studi:** Teknik Biomedis  
@@ -189,6 +190,39 @@ python -m tkinter
 ```
 
 Proyek menggunakan package Python sehingga tidak memerlukan instalasi compiler Visual Studio tambahan pada environment pengujian yang digunakan.
+
+---
+
+## Mengunduh Project
+
+Pastikan ROS2 Lyrical, Pixi, Python, dan Tkinter telah tersedia sebelum menjalankan project.
+
+Source code dapat diperoleh melalui dua cara berikut.
+
+### Opsi 1 — Download ZIP
+
+1. Buka halaman utama repository.
+2. Klik tombol hijau **Code**.
+3. Pilih **Download ZIP**.
+4. Ekstrak file ZIP yang telah diunduh.
+5. Salin folder `src` ke dalam workspace `C:\dev\prosthetic_ws`.
+
+### Opsi 2 — Git Clone
+
+Jika Git telah terinstal, repository dapat diunduh melalui Command Prompt.
+
+```cmd
+cd /d C:\dev
+git clone https://github.com/annisaghani-cheezz/Smart-Prosthetic-Socket-Monitoring.git prosthetic_ws
+```
+
+Gunakan perintah clone tersebut apabila folder `prosthetic_ws` belum ada atau masih kosong.
+
+### Melanjutkan Penggunaan
+
+Setelah source code tersedia, aktifkan environment ROS2, kemudian lanjutkan ke bagian [Build Package](#build-package).
+
+Pengguna yang telah mengunduh source code tidak perlu membuat ulang package maupun menulis ulang node publisher dan subscriber.
 
 ---
 
@@ -502,7 +536,7 @@ RQT Graph digunakan untuk memvisualisasikan hubungan komunikasi antara node publ
 
 Hasil pengujian menunjukkan bahwa kedua node berhasil berkomunikasi melalui topic `/socket_pressure`.
 
-Screenshot RQT Graph akan dilengkapi pada bagian ini.
+ <p align="center">   <img src="documentation/rqt_graph.png" alt="RQT Graph Smart Prosthetic Socket Monitoring" width="850"> </p>  <p align="center">   <i>Hasil visualisasi komunikasi antar-node melalui RQT Graph.</i> </p>
 
 ---
 
