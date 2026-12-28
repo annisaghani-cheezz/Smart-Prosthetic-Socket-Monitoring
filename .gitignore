@@ -1,0 +1,26 @@
+# ROS2 workspace
+build/
+install/
+log/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Testing cache
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environment
+.venv/
+venv/
+.pixi/
+
+# Editor settings
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
