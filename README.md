@@ -2,6 +2,10 @@
 ![Smart Prosthetic Socket Monitoring](assets/banner.png)
 
 <p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=22&pause=1000&color=DB7093&center=true&vCenter=true&width=850&lines=Smart+Prosthetic+Socket+Monitoring;Biomedical+Engineering+Project;ROS2+%7C+Python+%7C+Real-Time+Monitoring;Technology+for+Better+Quality+of+Life" alt="Typing Animation">
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/ROS2-Lyrical-B76E91?style=for-the-badge">
   <img src="https://img.shields.io/badge/Python-Programming-CA8CA9?style=for-the-badge">
   <img src="https://img.shields.io/badge/Tkinter-GUI-D8A0B8?style=for-the-badge">
@@ -15,6 +19,32 @@
 </p>
 
 ---
+
+<p align="center">
+  <a href="#pendahuluan">
+    <img src="https://img.shields.io/badge/🌷_ABOUT-EBA9C3?style=for-the-badge">
+  </a>
+  <a href="#fitur-sistem">
+    <img src="https://img.shields.io/badge/🎀_FEATURES-D88DAA?style=for-the-badge">
+  </a>
+  <a href="#mengunduh-project">
+    <img src="https://img.shields.io/badge/💌_DOWNLOAD-C77598?style=for-the-badge">
+  </a>
+  <a href="#pengujian-sistem">
+    <img src="https://img.shields.io/badge/🩷_RESULTS-B76E91?style=for-the-badge">
+  </a>
+</p>
+
+<p align="center">♡ ────────── ✿ ────────── ♡</p>
+
+<h3 align="center">୨ৎ Project at a Glance ୨ৎ</h3>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/ROS2_Nodes-2-DB7093?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Virtual_Sensors-4-FF69B4?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Alert_Levels-3-EBA9C3?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Monitoring-Real_Time-C77598?style=for-the-badge">
+</p>
 
 ## 🌸 Daftar Isi
 
@@ -52,6 +82,12 @@
 **Mata Kuliah:** Robotika Medis  
 
 ---
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:FCE7F3,50:DB7093,100:FCE7F3&height=5" width="100%">
+</p>
+
+<p align="center">୨୧ ────────── 🌷 ────────── ୨୧</p>
 
 ## Pendahuluan
 
@@ -639,5 +675,32 @@ Sistem masih terbatas pada simulasi dan belum menggunakan sensor fisik maupun va
 <p align="center">
   <b>Smart Prosthetic Socket Monitoring</b><br>
   Teknik Biomedis — Institut Teknologi Sumatera<br>
-  Robotika Medis 2026
+  Robotika Medis
 </p>
+
+---
+
+<div align="center">
+
+  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=700&size=30&duration=3000&pause=1500&color=DB7093&center=true&vCenter=true&width=650&height=65&lines=%E2%99%A1+Thank+You+for+Visiting%21+%E2%99%A1" alt="Thank You for Visiting!">
+
+  <p>
+    🌷 Exploring Medical Robotics through Simulation 🌷
+  </p>
+
+  <p>
+    <b>Smart Prosthetic Socket Monitoring</b>
+  </p>
+
+  <p>
+    Teknik Biomedis | Institut Teknologi Sumatera
+  </p>
+
+  <img src="https://img.shields.io/badge/MADE_WITH_%E2%99%A1_LOVE-DB7093?style=for-the-badge">
+  <img src="https://img.shields.io/badge/PROJECT_%C2%B7_MEDICAL_ROBOTICS-F4A7BB?style=for-the-badge">
+
+  <p>♡ ────────── ୨ৎ ────────── ♡</p>
+
+  <img src="https://capsule-render.vercel.app/api?type=wave&color=0:FFB6D9,50:FF85B3,100:DB7093&height=160&section=footer" width="100%">
+
+</div>
