@@ -1,2 +1,469 @@
-# Smart-Prosthetic-Socket-Monitoring
-Simulasi sistem pemantauan distribusi tekanan pada soket prostesis berbasis ROS2 dan Python dengan visualisasi real-time serta peringatan otomatis.
+
+![Smart Prosthetic Socket Monitoring](assets/banner.png)
+
+<p align="center">
+  <img src="https://img.shields.io/badge/ROS2-Lyrical-B76E91?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Python-Programming-CA8CA9?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Tkinter-GUI-D8A0B8?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Platform-Windows-925B76?style=for-the-badge">
+</p>
+
+<p align="center">
+  <b>Tugas Besar UAS Robotika Medis</b><br>
+  Program Studi Teknik Biomedis<br>
+  Institut Teknologi Sumatera<br>
+</p>
+
+---
+
+## 🌸 Daftar Isi
+
+- [Profil Anggota Kelompok](#profil-anggota-kelompok)
+- [Pendahuluan](#pendahuluan)
+- [Tujuan Proyek](#tujuan-proyek)
+- [Fitur Sistem](#fitur-sistem)
+- [Diagram Blok Sistem](#diagram-blok-sistem)
+- [Perangkat yang Digunakan](#perangkat-yang-digunakan)
+- [Instalasi ROS2](#instalasi-ros2)
+- [Pembuatan Workspace dan Package](#pembuatan-workspace-dan-package)
+- [Pembuatan Node](#pembuatan-node)
+- [Build Package](#build-package)
+- [Menjalankan Sistem](#menjalankan-sistem)
+- [Pengujian Sistem](#pengujian-sistem)
+- [RQT Graph](#rqt-graph)
+- [Struktur Folder](#struktur-folder)
+- [Troubleshooting](#troubleshooting)
+- [Timeline Proyek](#timeline-proyek)
+- [Kesimpulan](#kesimpulan)
+
+---
+
+## Profil Anggota Kelompok
+
+| Nama | NIM |
+|---|---|
+| Annisa Ghani Kamila | 123430097 |
+| Syakila Nursyifa | Isi NIM |
+| Rosa Verettina Pasaribu | Isi NIM |
+
+**Program Studi:** Teknik Biomedis  
+**Institusi:** Institut Teknologi Sumatera  
+**Mata Kuliah:** Robotika Medis  
+
+---
+
+## Pendahuluan
+
+Prostesis kaki membantu individu yang mengalami amputasi dalam menunjang mobilitas dan aktivitas sehari-hari. Salah satu komponen penting pada prostesis kaki adalah soket, yang berfungsi sebagai penghubung antara sisa anggota tubuh dan struktur prostesis.
+
+Interaksi antara sisa anggota tubuh dan soket dapat menghasilkan distribusi tekanan yang berbeda pada setiap titik kontak. Konsentrasi beban yang berlebihan pada bagian tertentu dapat berkaitan dengan ketidaknyamanan pengguna.
+
+Smart Prosthetic Socket Monitoring dikembangkan sebagai simulasi sistem pemantauan distribusi beban pada empat titik soket prostesis menggunakan Robot Operating System 2 (ROS2).
+
+Sistem menggunakan keyboard sebagai perangkat input untuk menghasilkan data sensor virtual. Data tersebut dikirim melalui komunikasi publisher dan subscriber, kemudian ditampilkan melalui antarmuka grafis dengan indikator warna dan peringatan otomatis.
+
+Proyek ini berfokus pada implementasi komunikasi ROS2 dan simulasi pemantauan beban, tanpa menggunakan sensor fisik maupun pengujian terhadap pasien.
+
+---
+
+## Tujuan Proyek
+
+1. Mengimplementasikan sistem komunikasi publisher dan subscriber berbasis ROS2.
+2. Membuat simulasi pembacaan empat sensor virtual pada soket prostesis.
+3. Menampilkan distribusi beban melalui antarmuka grafis secara real-time.
+4. Mengidentifikasi titik sensor dengan nilai beban tertinggi.
+5. Mengembangkan sistem peringatan otomatis berdasarkan aturan yang telah ditentukan.
+
+---
+
+## Fitur Sistem
+
+- Pemantauan empat titik sensor virtual.
+- Pengaturan nilai sensor melalui keyboard.
+- Pengiriman data secara berkala setiap 0,2 detik.
+- Visualisasi soket prostesis.
+- Identifikasi nilai beban tertinggi.
+- Peringatan visual otomatis.
+- Deteksi kehilangan koneksi publisher.
+- Reset nilai sensor.
+
+### Indikator Status
+
+| Warna | Nilai relatif | Status |
+|---|---:|---|
+| 🟢 Hijau | 0–40 | Normal |
+| 🟡 Kuning | >40–60 | Perhatian |
+| 🔴 Merah | >60–100 | Peringatan |
+| ⚪ Abu-abu | Tidak ada data | Menunggu data atau koneksi terputus |
+
+> **Catatan:** Nilai 0–100 dan batas status merupakan parameter simulasi, bukan hasil pengukuran tekanan dalam satuan klinis.
+
+---
+
+## Diagram Blok Sistem
+
+![Diagram Blok Sistem](assets/diagram_blok.png)
+
+Sistem terdiri atas tiga bagian utama, yaitu input, pemrosesan dan komunikasi ROS2, serta output.
+
+| Komponen | Fungsi |
+|---|---|
+| Keyboard | Mengatur nilai sensor virtual |
+| Pressure Publisher | Membaca input dan mengirimkan data |
+| `/socket_pressure` | Topic komunikasi ROS2 |
+| Pressure Subscriber | Menerima dan mengolah data |
+| GUI Tkinter | Menampilkan hasil monitoring dan peringatan |
+
+---
+
+## Perangkat yang Digunakan
+
+### Hardware
+
+- Laptop atau komputer
+- Keyboard
+- Layar monitor
+
+Tidak diperlukan sensor fisik, Arduino, maupun ESP32 karena proyek dikembangkan dalam bentuk simulasi.
+
+### Software
+
+| Software | Fungsi |
+|---|---|
+| Windows 11 | Sistem operasi |
+| ROS2 Lyrical | Sistem komunikasi antar-node |
+| Pixi | Pengelolaan environment dan dependensi |
+| Python | Bahasa pemrograman |
+| Tkinter | Pembuatan antarmuka grafis |
+| Colcon | Build package ROS2 |
+| RQT Graph | Visualisasi hubungan node dan topic |
+| GitHub | Penyimpanan source code dan dokumentasi |
+
+---
+
+## Instalasi ROS2
+
+### 1. Persiapan instalasi
+
+Instalasi menggunakan ROS2 Lyrical versi Windows binary dan Pixi.
+
+Referensi instalasi:
+
+- [Dokumentasi ROS2](https://docs.ros.org/)
+- [ROS2 Releases](https://github.com/ros2/ros2/releases)
+- [Instalasi Pixi](https://pixi.sh/latest/)
+
+### 2. Instalasi awal
+
+1. Instal Pixi sesuai panduan resminya.
+2. Unduh binary ROS2 Lyrical untuk Windows.
+3. Ekstrak berkas instalasi ke direktori `C:\dev\lyrical`.
+4. Buka Command Prompt.
+5. Instal dependensi Pixi.
+
+```cmd
+cd /d C:\dev\lyrical
+pixi install
+```
+
+Apabila paket binary menyertakan skrip persiapan instalasi, jalankan sesuai panduan distribusi yang digunakan.
+
+```cmd
+pixi run python preinstall_setup_windows.py
+```
+
+### 3. Aktivasi environment ROS2
+
+```cmd
+cd /d C:\dev\lyrical
+pixi shell
+call C:\dev\lyrical\local_setup.bat
+```
+
+### 4. Pemeriksaan instalasi
+
+```cmd
+ros2 pkg list
+colcon --help
+python -m tkinter
+```
+
+Proyek menggunakan package Python sehingga tidak memerlukan instalasi compiler Visual Studio tambahan pada environment pengujian yang digunakan.
+
+---
+
+## Pembuatan Workspace dan Package
+
+Buat workspace baru melalui Command Prompt setelah ROS2 diaktifkan.
+
+```cmd
+mkdir C:\dev\prosthetic_ws\src
+cd /d C:\dev\prosthetic_ws\src
+```
+
+Buat package ROS2 berbasis Python.
+
+```cmd
+ros2 pkg create smart_prosthetic_socket --build-type ament_python --dependencies rclpy std_msgs --license Apache-2.0
+```
+
+Periksa struktur package.
+
+```cmd
+tree /F
+```
+
+---
+
+## Pembuatan Node
+
+Sistem menggunakan dua node utama yang berkomunikasi melalui satu topic ROS2.
+
+### 1. Pressure Publisher
+
+Node publisher berfungsi membaca input keyboard, mengatur empat nilai sensor virtual, dan mengirimkan data melalui topic `/socket_pressure`.
+
+**Nama node:** `/pressure_publisher`
+
+**Source code:** [pressure_publisher.py](src/smart_prosthetic_socket/smart_prosthetic_socket/pressure_publisher.py)
+
+### 2. Pressure Subscriber
+
+Node subscriber menerima data dari publisher, menentukan status setiap sensor, mengidentifikasi nilai tertinggi, dan memperbarui visualisasi Tkinter.
+
+**Nama node:** `/pressure_subscriber`
+
+**Source code:** [pressure_subscriber.py](src/smart_prosthetic_socket/smart_prosthetic_socket/pressure_subscriber.py)
+
+### 3. Topic ROS2
+
+| Parameter | Keterangan |
+|---|---|
+| Nama topic | `/socket_pressure` |
+| Tipe data | `std_msgs/msg/Float32MultiArray` |
+| Jumlah nilai | 4 |
+| Interval pengiriman | 0,2 detik |
+
+### 4. Konfigurasi setup.py
+
+Tambahkan konfigurasi berikut pada bagian `entry_points` agar kedua node dapat dijalankan melalui ROS2.
+
+```python
+entry_points={
+    'console_scripts': [
+        'pressure_publisher = smart_prosthetic_socket.pressure_publisher:main',
+        'pressure_subscriber = smart_prosthetic_socket.pressure_subscriber:main',
+    ],
+},
+```
+
+---
+
+## Build Package
+
+Kembali ke direktori workspace.
+
+```cmd
+cd /d C:\dev\prosthetic_ws
+```
+
+Lakukan build package.
+
+```cmd
+colcon build --packages-select smart_prosthetic_socket
+```
+
+Aktifkan hasil build.
+
+```cmd
+call install\local_setup.bat
+```
+
+Periksa executable yang tersedia.
+
+```cmd
+ros2 pkg executables smart_prosthetic_socket
+```
+
+Hasil build yang diperoleh selama pengujian:
+
+```text
+Summary: 1 package finished [21.2s]
+```
+
+---
+
+## Menjalankan Sistem
+
+Sistem dijalankan menggunakan tiga tab Command Prompt.
+
+### CMD 1 — Publisher
+
+```cmd
+cd /d C:\dev\lyrical
+pixi shell
+call C:\dev\lyrical\local_setup.bat
+cd /d C:\dev\prosthetic_ws
+call install\local_setup.bat
+ros2 run smart_prosthetic_socket pressure_publisher
+```
+
+### CMD 2 — Subscriber
+
+```cmd
+cd /d C:\dev\lyrical
+pixi shell
+call C:\dev\lyrical\local_setup.bat
+cd /d C:\dev\prosthetic_ws
+call install\local_setup.bat
+ros2 run smart_prosthetic_socket pressure_subscriber
+```
+
+### CMD 3 — Monitoring ROS2
+
+```cmd
+cd /d C:\dev\lyrical
+pixi shell
+call C:\dev\lyrical\local_setup.bat
+cd /d C:\dev\prosthetic_ws
+call install\local_setup.bat
+```
+
+Periksa node dan topic.
+
+```cmd
+ros2 node list
+ros2 topic list
+ros2 topic info /socket_pressure
+```
+
+Periksa isi data.
+
+```cmd
+ros2 topic echo /socket_pressure
+```
+
+Tekan Ctrl+C pada CMD 3 untuk menghentikan echo, kemudian jalankan RQT Graph.
+
+```cmd
+ros2 run rqt_graph rqt_graph
+```
+
+---
+
+## Pengujian Sistem
+
+### Kontrol Keyboard
+
+| Tombol | Fungsi |
+|---|---|
+| 1 | Memilih sensor depan |
+| 2 | Memilih sensor belakang |
+| 3 | Memilih sensor kiri |
+| 4 | Memilih sensor kanan |
+| W | Menambah nilai sensor sebesar 5 |
+| S | Mengurangi nilai sensor sebesar 5 |
+| R | Reset nilai sensor |
+| Q | Menghentikan publisher |
+
+### Hasil Pengujian
+
+| Kondisi | Pengujian | Hasil |
+|---|---|---|
+| Normal | Sensor kanan bernilai 32 | Indikator hijau |
+| Perhatian | Sensor kanan dinaikkan menjadi 47 | Indikator kuning |
+| Peringatan | Sensor kanan dinaikkan menjadi 82 | Indikator merah |
+| Reset | Menekan tombol R | Nilai sensor kembali ke kondisi awal |
+
+Dokumentasi visual pengujian akan dilengkapi dengan screenshot aplikasi pada setiap kondisi.
+
+---
+
+## RQT Graph
+
+RQT Graph digunakan untuk memvisualisasikan hubungan komunikasi antara node publisher, topic, dan node subscriber.
+
+```text
+/pressure_publisher
+         |
+         v
+/socket_pressure
+         |
+         v
+/pressure_subscriber
+```
+
+Hasil pengujian menunjukkan bahwa kedua node berhasil berkomunikasi melalui topic `/socket_pressure`.
+
+Screenshot RQT Graph akan dilengkapi pada bagian ini.
+
+---
+
+## Struktur Folder
+
+```text
+prosthetic_ws/
+├── build/
+├── install/
+├── log/
+└── src/
+    └── smart_prosthetic_socket/
+        ├── resource/
+        ├── smart_prosthetic_socket/
+        │   ├── __init__.py
+        │   ├── pressure_publisher.py
+        │   └── pressure_subscriber.py
+        ├── test/
+        ├── package.xml
+        ├── setup.py
+        ├── setup.cfg
+        └── LICENSE
+```
+
+Folder `build`, `install`, dan `log` dihasilkan setelah proses build sehingga tidak perlu diunggah ke repository.
+
+---
+
+## Troubleshooting
+
+| Kendala | Penyebab | Solusi |
+|---|---|---|
+| `The system cannot find the path specified` | Lokasi folder ROS2 yang digunakan tidak sesuai | Menggunakan direktori instalasi yang benar, yaitu `C:\dev\lyrical` |
+| Warning RTI Connext DDS | Middleware RTI Connext tidak tersedia | Melanjutkan pengujian menggunakan middleware ROS2 yang tersedia dan berfungsi |
+| `install\local_setup.bat` tidak ditemukan | CMD baru belum berada pada workspace dan environment belum diaktifkan | Mengaktifkan Pixi dan ROS2, kemudian masuk ke `C:\dev\prosthetic_ws` |
+| `rqt_graph is not recognized` | Perintah langsung tidak ditemukan pada PATH Windows | Menjalankan `ros2 run rqt_graph rqt_graph` |
+
+Seluruh kendala tersebut berhasil ditangani sehingga sistem dapat dijalankan dan kedua node dapat berkomunikasi dengan baik.
+
+---
+
+## Timeline Proyek
+
+| Tanggal | Kegiatan |
+|---|---|
+| 27 Desember 2026 | Penentuan konsep dan rancangan sistem |
+| 27 Desember 2026 | Pembuatan workspace dan package ROS2 |
+| 27 Desember 2026 | Pembuatan publisher, subscriber, dan GUI |
+| 27 Desember 2026 | Build, pengujian sistem, dan RQT Graph |
+| 28 Desember 2026 | Pembuatan repository dan dokumentasi GitHub |
+| 28–31 Desember 2026 | Finalisasi dokumentasi dan persiapan pengumpulan |
+
+---
+
+## Kesimpulan
+
+Smart Prosthetic Socket Monitoring berhasil dikembangkan sebagai simulasi pemantauan distribusi beban pada soket prostesis berbasis ROS2. Sistem menggunakan dua node utama dengan komunikasi melalui topic `/socket_pressure`.
+
+Publisher berhasil mengirimkan data sensor virtual, sedangkan subscriber berhasil menerima dan mengolah data serta menampilkan visualisasi dan peringatan secara real-time.
+
+Pengujian menunjukkan bahwa perubahan nilai sensor dapat direspons melalui perubahan indikator warna. Keberhasilan komunikasi antar-node juga ditunjukkan melalui RQT Graph.
+
+Sistem masih terbatas pada simulasi dan belum menggunakan sensor fisik maupun validasi klinis. Pengembangan selanjutnya dapat dilakukan dengan mengintegrasikan sensor gaya, mikrokontroler, dan sistem pengukuran tekanan yang terkalibrasi.
+
+---
+
+<p align="center">
+  <b>Smart Prosthetic Socket Monitoring</b><br>
+  Teknik Biomedis — Institut Teknologi Sumatera<br>
+  Robotika Medis 2026
+</p>
