@@ -273,6 +273,18 @@ Lakukan build package.
 colcon build --packages-select smart_prosthetic_socket
 ```
 
+<h3>Hasil Build Package</h3>
+
+<p align="center">
+  <img src="documentation/build_success.png" width="850">
+</p>
+
+<p align="center">
+  <i>Hasil build package smart_prosthetic_socket menggunakan Colcon.</i>
+</p>
+
+<p>Proses build berhasil diselesaikan dalam waktu 21,2 detik dengan ringkasan <code>1 package finished</code>. Hasil ini menunjukkan bahwa package berhasil dibangun dan dapat dilanjutkan ke tahap pengujian.</p>
+
 Aktifkan hasil build.
 
 ```cmd
@@ -308,6 +320,19 @@ call install\local_setup.bat
 ros2 run smart_prosthetic_socket pressure_publisher
 ```
 
+
+<h3>Tampilan Node Publisher</h3>
+
+<p align="center">
+  <img src="documentation/publisher.png" width="850">
+</p>
+
+<p align="center">
+  <i>Antarmuka terminal untuk mengendalikan simulasi empat sensor beban.</i>
+</p>
+
+<p>Node publisher memungkinkan pengguna memilih sensor depan, belakang, kiri, dan kanan serta mengubah nilai beban menggunakan keyboard. Data simulasi kemudian dikirim melalui topic <code>/socket_pressure</code> menuju node subscriber.</p>
+
 ### CMD 2 — Subscriber
 
 ```cmd
@@ -337,11 +362,57 @@ ros2 topic list
 ros2 topic info /socket_pressure
 ```
 
+<h3>Hasil Pemeriksaan Topic</h3>
+
+<p align="center">
+  <img src="documentation/topic_info.png" width="650">
+</p>
+
+<p align="center">
+  <i>Hasil pemeriksaan koneksi publisher dan subscriber.</i>
+</p>
+
+<ul>
+  <li><b>Topic:</b> /socket_pressure</li>
+  <li><b>Message type:</b> std_msgs/msg/Float32MultiArray</li>
+  <li><b>Publisher count:</b> 1</li>
+  <li><b>Subscription count:</b> 1</li>
+</ul>
+
+<p>Hasil pengujian awal menunjukkan bahwa terdapat satu node pengirim dan satu node penerima yang terhubung melalui topic yang sama.</p>
+
 Periksa isi data.
 
 ```cmd
 ros2 topic echo /socket_pressure
 ```
+
+<h3>Hasil Pengiriman Data Sensor</h3>
+
+<p align="center">
+  <img src="documentation/topic_echo.png" width="650">
+</p>
+
+<p align="center">
+  <i>Data simulasi empat sensor yang dikirim melalui topic /socket_pressure.</i>
+</p>
+
+<table>
+  <tr>
+    <th>Sensor Depan</th>
+    <th>Sensor Belakang</th>
+    <th>Sensor Kiri</th>
+    <th>Sensor Kanan</th>
+  </tr>
+  <tr>
+    <td align="center">25.0</td>
+    <td align="center">30.0</td>
+    <td align="center">28.0</td>
+    <td align="center">32.0</td>
+  </tr>
+</table>
+
+<p>Hasil pengujian menunjukkan bahwa data dari keempat sensor simulasi berhasil dipublikasikan melalui topic ROS2 dalam bentuk array bertipe Float32MultiArray.</p>
 
 Tekan Ctrl+C pada CMD 3 untuk menghentikan echo, kemudian jalankan RQT Graph.
 
@@ -375,7 +446,43 @@ ros2 run rqt_graph rqt_graph
 | Peringatan | Sensor kanan dinaikkan menjadi 82 | Indikator merah |
 | Reset | Menekan tombol R | Nilai sensor kembali ke kondisi awal |
 
-Dokumentasi visual pengujian akan dilengkapi dengan screenshot aplikasi pada setiap kondisi.
+
+<h3>Visualisasi Hasil Pengujian</h3>
+
+<table>
+  <tr>
+    <th>🟢 Kondisi Normal</th>
+    <th>🟠 Kondisi Perhatian</th>
+    <th>🔴 Kondisi Peringatan</th>
+  </tr>
+  <tr>
+    <td><img src="documentation/status_normal.png" width="260"></td>
+    <td><img src="documentation/status_perhatian.png" width="260"></td>
+    <td><img src="documentation/status_peringatan.png" width="260"></td>
+  </tr>
+  <tr>
+    <td align="center">32/100</td>
+    <td align="center">47/100</td>
+    <td align="center">82/100</td>
+  </tr>
+  <tr>
+    <td align="center">Status normal</td>
+    <td align="center">Beban meningkat</td>
+    <td align="center">Beban tinggi</td>
+  </tr>
+</table>
+
+<h3>Pengujian Fitur Reset</h3>
+
+<p align="center">
+  <img src="documentation/status_reset.png" width="450">
+</p>
+
+<p>Pengujian fitur reset dilakukan dengan menekan tombol R. Nilai sensor kanan kembali dari 82 menjadi 32, sesuai dengan nilai awal simulasi.</p>
+
+<blockquote>
+  Seluruh nilai beban menggunakan skala relatif simulasi 0–100, bukan satuan tekanan klinis.
+</blockquote>
 
 ---
 
@@ -422,6 +529,16 @@ prosthetic_ws/
 
 Folder `build`, `install`, dan `log` dihasilkan setelah proses build sehingga tidak perlu diunggah ke repository.
 
+<h3>Dokumentasi Struktur Package ROS2</h3>
+
+<p align="center">
+  <img src="documentation/tree_folder.png" width="750">
+</p>
+
+<p align="center">
+  <i>Struktur direktori dan file package smart_prosthetic_socket berdasarkan hasil perintah tree /F.</i>
+</p>
+
 ---
 
 ## Troubleshooting
@@ -433,8 +550,31 @@ Folder `build`, `install`, dan `log` dihasilkan setelah proses build sehingga ti
 | `install\local_setup.bat` tidak ditemukan | CMD baru belum berada pada workspace dan environment belum diaktifkan | Mengaktifkan Pixi dan ROS2, kemudian masuk ke `C:\dev\prosthetic_ws` |
 | `rqt_graph is not recognized` | Perintah langsung tidak ditemukan pada PATH Windows | Menjalankan `ros2 run rqt_graph rqt_graph` |
 
-Seluruh kendala tersebut berhasil ditangani sehingga sistem dapat dijalankan dan kedua node dapat berkomunikasi dengan baik.
 
+<h3>Dokumentasi Kendala Pengembangan</h3>
+
+<table>
+  <tr>
+    <th>Kesalahan Lokasi Direktori</th>
+    <th>Perintah RQT Graph Tidak Dikenali</th>
+  </tr>
+  <tr>
+    <td><img src="documentation/error_path.webp" width="400"></td>
+    <td><img src="documentation/error_rqt.webp" width="400"></td>
+  </tr>
+  <tr>
+    <td>Direktori yang dituju tidak ditemukan oleh sistem.</td>
+    <td>Perintah rqt_graph tidak dikenali secara langsung pada terminal Windows.</td>
+  </tr>
+  <tr>
+    <td><b>Solusi:</b> Menggunakan lokasi direktori instalasi dan workspace yang sesuai.</td>
+    <td><b>Solusi:</b> Menjalankan perintah <code>ros2 run rqt_graph rqt_graph</code>.</td>
+  </tr>
+</table>
+
+<p>Kendala instalasi, aktivasi environment, dan penggunaan RQT Graph berhasil ditangani sehingga sistem dapat dijalankan.</p>
+
+<p><b>Catatan pengujian ulang:</b> Pemeriksaan topic melalui terminal sempat menghasilkan pesan Unknown topic meskipun publisher dan aplikasi monitoring masih berkomunikasi. Fungsi utama sistem kembali diverifikasi melalui pengujian reset, tetapi penyebab kendala deteksi topic pada terminal belum dipastikan.</p>
 ---
 
 ## Timeline Proyek
