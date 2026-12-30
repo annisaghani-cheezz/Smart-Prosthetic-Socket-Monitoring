@@ -75,7 +75,7 @@
 |---|---|
 | Annisa Ghani Kamila | 123430097 |
 | Syakila Nursyifa | 123430090 |
-| Rosa Verettina Pasaribu | Isi NIM |
+| Rosa Verettina Pasaribu | 123430089 |
 
 **Program Studi:** Teknik Biomedis  
 **Institusi:** Institut Teknologi Sumatera  
